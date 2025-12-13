@@ -4,6 +4,12 @@ This is a simple Task Manager application built using **React (Vite)**.
 
 ---
 
+## 🚀 Live Demo
+
+https://golden-cascaron-0989fb.netlify.app/
+
+---
+
 ## Features
 
 - Add new tasks
