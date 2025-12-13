@@ -5,7 +5,7 @@ function TaskModal({
   onClose,
   onAddTask,
   onUpdateTask,
-  onDeleteTask
+  onDeleteTask,
 }) {
   const [title, setTitle] = useState(task ? task.title : "");
   const [description, setDescription] = useState(task ? task.description : "");
@@ -49,30 +49,32 @@ function TaskModal({
   }
 
   return (
-    <div style={overlayStyle}>
-      <div style={modalStyle}>
-        <h3 style={titleStyle}>
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+      <div className="bg-white w-[90%] max-w-md rounded-lg p-5">
+        
+        <h3 className="text-lg font-semibold mb-4">
           {task ? "Edit Task" : "Add New Task"}
         </h3>
 
-        <form onSubmit={handleSubmit} style={formStyle}>
+        <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+          
           <input
             type="text"
             placeholder="Title"
-            style={inputStyle}
+            className="w-full border px-3 py-2 rounded focus:outline-none focus:ring-1"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
           />
 
           <textarea
             placeholder="Description"
-            style={inputStyle}
+            className="w-full border px-3 py-2 rounded focus:outline-none focus:ring-1"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
           />
 
           <select
-            style={inputStyle}
+            className="w-full border px-3 py-2 rounded focus:outline-none focus:ring-1"
             value={priority}
             onChange={(e) => setPriority(e.target.value)}
           >
@@ -83,16 +85,17 @@ function TaskModal({
 
           <input
             type="date"
-            style={inputStyle}
+            className="w-full border px-3 py-2 rounded focus:outline-none focus:ring-1"
             value={dueDate}
             onChange={(e) => setDueDate(e.target.value)}
           />
 
-          <div style={buttonRowStyle}>
+          <div className="flex justify-end gap-2 pt-4">
+            
             {task && (
               <button
                 type="button"
-                style={deleteBtnStyle}
+                className="border border-red-500 text-red-500 px-4 py-1 rounded"
                 onClick={() => {
                   if (window.confirm("Delete this task?")) {
                     onDeleteTask(task.id);
@@ -105,7 +108,7 @@ function TaskModal({
 
             <button
               type="button"
-              style={btnStyle}
+              className="border px-4 py-1 rounded"
               onClick={onClose}
             >
               Cancel
@@ -113,11 +116,12 @@ function TaskModal({
 
             <button
               type="submit"
-              style={submitBtnStyle}
+              className="border px-4 py-1 rounded bg-gray-100"
             >
               {task ? "Update" : "Add"}
             </button>
           </div>
+
         </form>
       </div>
     </div>
@@ -125,69 +129,3 @@ function TaskModal({
 }
 
 export default TaskModal;
-
-
-const overlayStyle = {
-  position: "fixed",
-  top: 0,
-  left: 0,
-  right: 0,
-  bottom: 0,
-  backgroundColor: "rgba(0,0,0,0.5)",
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  zIndex: 9999,
-};
-
-const modalStyle = {
-  backgroundColor: "white",
-  padding: "20px",
-  borderRadius: "8px",
-  width: "90%",
-  maxWidth: "500px",
-};
-
-const titleStyle = {
-  fontSize: "18px",
-  fontWeight: "600",
-  marginBottom: "16px",
-};
-
-const formStyle = {
-  display: "flex",
-  flexDirection: "column",
-  gap: "12px",
-};
-
-const inputStyle = {
-  width: "100%",
-  border: "1px solid #ccc",
-  padding: "8px",
-  borderRadius: "4px",
-};
-
-const buttonRowStyle = {
-  display: "flex",
-  justifyContent: "flex-end",
-  gap: "8px",
-  paddingTop: "12px",
-};
-
-const btnStyle = {
-  border: "1px solid #ccc",
-  padding: "6px 16px",
-  borderRadius: "4px",
-  cursor: "pointer",
-};
-
-const submitBtnStyle = {
-  ...btnStyle,
-  backgroundColor: "#f3f4f6",
-};
-
-const deleteBtnStyle = {
-  ...btnStyle,
-  color: "red",
-  borderColor: "red",
-};
